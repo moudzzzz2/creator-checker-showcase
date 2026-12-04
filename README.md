@@ -2,7 +2,7 @@
 
 **Checks a long list of TikTok usernames to see which can be invited to TikTok LIVE programs.** A Windows desktop app that works through the Live Backstage invite popup.
 
-> The code is private. Usernames in the picture are hidden and the example rows are made up.
+> The code is private. The first picture is the real app window with usernames hidden. Pictures marked *Mockup* are illustrations with made-up data.
 
 ## The problem
 
@@ -27,13 +27,29 @@ flowchart LR
 2. **Start the check.** Sign in and open the invite popup yourself.
 3. **Collect the results** from the output folder.
 
-## What you get (example)
+## A run, step by step
 
-| Username | Status | Reason |
-|---|---|---|
-| creator.one | Available | |
-| creator_two7 | Ineligible | As given by TikTok |
-| creator.three | NOT_RETURNED | Check by hand |
+1. Paste usernames, one per line or separated by commas or spaces. The app shows the count and number of batches.
+2. Start the check. Chrome opens on Live Backstage.
+3. On the first run you sign in yourself. The browser keeps the session on your computer.
+4. Open **Invite creators** so the large text box is visible, then confirm.
+5. For each batch the tool fills in 30 names, clicks **Next**, reads every row and goes back.
+6. If it cannot find the Back button, it stops and asks you to click it.
+7. Results are saved when all batches finish.
+
+![Mockup of a check in progress](screenshots/progress.png)
+
+![Mockup of the results spreadsheet](screenshots/results.png)
+
+| Column | Meaning |
+|---|---|
+| batch_number | Which group of 30 the name was in |
+| username | The name as TikTok returned it |
+| status | What the invite tool said |
+| reason | TikTok's explanation, when given |
+| checked_at | When the row was checked |
+
+Each run replaces the previous results file, so copy anything you want to keep.
 
 ## What is automated
 
@@ -47,6 +63,15 @@ flowchart LR
 ## What it does not do
 
 It does not invite, message or post. Your password is typed by you, in the browser.
+
+## When something goes wrong
+
+| What happens | What to do |
+|---|---|
+| The result table never appears | Check the invite popup was open, then start again |
+| Many names show NOT_RETURNED | The page may have been slow; check them by hand |
+| It asks you to sign in again | The saved session expired |
+| TikTok changes the page | The tool needs updating |
 
 ## Tools
 
