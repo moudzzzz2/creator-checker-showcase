@@ -7,6 +7,10 @@ A small tool that checks a list of TikTok creator usernames against TikTok's
 spreadsheet. It does not post, message, or change anything on TikTok. It only
 reads what the invite tool says about each name.
 
+![Creator Checker window with the username list hidden, a progress bar and a start button](screenshots/main-window.jpg)
+
+*Usernames are hidden.*
+
 ---
 
 ## Who it is for
@@ -32,7 +36,7 @@ flowchart LR
     D --> E[Excel and CSV]
 ```
 
-1. **You give it a list.** A plain text file with one username per line.
+1. **You give it a list.** Type or paste the usernames.
 2. **It opens Chrome** on the TikTok Live Backstage page. You log in and open
    the "Invite creators" popup yourself, so the tool never types your password.
 3. **It works in batches of 30.** It pastes 30 usernames into the popup, clicks
@@ -65,11 +69,10 @@ There is one special status the tool adds itself:
 ## How it works, step by step
 
 ### 1. Preparing the list
-Usernames go in a text file, one per line. Blank lines are ignored.
+Type or paste usernames into the window, one per line or separated by commas or spaces. It counts them and shows how many batches of 30 there are.
 
 ### 2. Starting a run
-The checker is started from a terminal. A Chrome window
-opens on the Live Backstage portal.
+Press **Start check**. A Chrome window opens on the Live Backstage portal.
 
 ### 3. Logging in (first run only)
 If it is your first time, log in to TikTok in that window. The browser saves
@@ -78,7 +81,7 @@ step.
 
 ### 4. Opening the invite popup
 In the Chrome window, open **Invite creators** (Step 1: Add creators) so the
-large text box is visible. Then press **Enter** in the terminal. This is the
+large text box is visible. Then confirm to continue. This is the
 only manual step during a run.
 
 ### 5. Checking the batches
@@ -90,11 +93,11 @@ For each batch of 30, the tool:
 - clicks **Back** (or **Previous**) to return to the text box.
 
 If the tool cannot find the Back button, it stops and asks you to click it by
-hand, then press Enter to continue.
+hand, then confirm to continue.
 
 ### 6. Saving the results
 When every batch is done, the tool writes `creator_results.xlsx` and
-`creator_results.csv` into the project folder and closes the browser.
+`creator_results.csv` into the output folder and closes the browser.
 **These files replace any earlier results with the same names**, so copy them
 somewhere first if you want to keep them.
 
