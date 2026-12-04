@@ -2,7 +2,7 @@
 
 **Checks a long list of TikTok usernames to see which can be invited to TikTok LIVE programs.** A Windows desktop app that works through the Live Backstage invite popup.
 
-> The code is private. The first picture is the real app window with usernames hidden. Pictures marked *Mockup* are illustrations with made-up data.
+> The code is private. The first picture is the real app window with usernames hidden. The other pictures are illustrations with example data.
 
 ## The problem
 
@@ -37,9 +37,9 @@ flowchart LR
 6. If it cannot find the Back button, it stops and asks you to click it.
 7. Results are saved when all batches finish.
 
-![Mockup of a check in progress](screenshots/progress.png)
+![Illustration of a check in progress](screenshots/progress.png)
 
-![Mockup of the results spreadsheet](screenshots/results.png)
+![Illustration of the results spreadsheet](screenshots/results.png)
 
 | Column | Meaning |
 |---|---|
